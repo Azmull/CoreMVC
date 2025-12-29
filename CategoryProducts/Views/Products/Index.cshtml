@@ -1,0 +1,62 @@
+﻿@section Styles
+{
+  <link href="~/lib/datatables/css/jquery.datatables.min.css" rel="stylesheet" asp-append-version="true" />
+  <style>
+
+  </style>
+}
+
+
+<table class="table table-hover table-striped">
+  <thead class="table-danger">
+    <tr>
+      <th>ProductId</th>
+      <th>ProductName</th>
+      <th>SupplierID</th>
+      <th>CategoryID</th>
+      <th>QuantityPerUnit</th>
+      <th>UnitPrice</th>
+      <th>UnitsInStock</th>
+      <th>UnitsOnOrder</th>
+      <th>ReorderLevel</th>
+      <th>Discontinued</th>
+    </tr>
+  </thead>
+</table>
+
+
+@section Scripts
+{
+  <script src="~/lib/datatables/js/jquery.datatables.min.js" asp-append-version="true"></script>
+  <script src="//cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js">
+    </script>
+  <script>
+    $("table").dataTable({
+      ajax:{
+        type:"POST",
+        url:"https://localhost:7163/Products/IndexJson",
+        dataSrc:function(data){
+          return data;
+        },
+      },
+      columns:[
+        {data:"productId",width:"10%"},
+        {data:"productName",width:"10%"},
+        {data:"supplierId",width:"10%"},
+        {data:"categoryId",width:"10%"},
+        {data:"quantityPerUnit",width:"10%"},
+        {data:"unitPrice",width:"10%"},
+        {data:"unitsInStock",width:"10%"},
+        {data:"unitsOnOrder",width:"10%"},
+        {data:"reorderLevel",width:"10%"},
+        {data:"discontinued",width:"10%"},
+      ],
+      fixedHeader:{
+        herder:true,
+      },
+      language:{
+        url: '//cdn.datatables.net/plug-ins/2.3.5/i18n/zh-HANT.json',
+      },
+    });
+  </script>
+}

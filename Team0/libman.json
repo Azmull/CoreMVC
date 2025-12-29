@@ -1,0 +1,11 @@
+//用戶端程式庫功能，啟用時，這個libman檔案才會出現
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "font-awesome@7.0.1",
+      "destination": "wwwroot/lib/font-awesome/"
+    }
+  ]
+}

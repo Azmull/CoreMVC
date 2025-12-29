@@ -1,0 +1,14 @@
+﻿@model Category
+@inject NorthwindContext context
+
+@{
+  Category? c = await context.Categories.FindAsync(Model.CategoryId);
+  if (c != null && c.Picture != null)
+  {
+    <img src="@Url.Action("GetPicture", "Categories", new { id = Model.CategoryId })" title="@Model.Description" style="width:640px;height:480px" />
+  }
+  else
+  {
+    <img src="~/images/noimage.png" title="尚無參考圖案" style="width:640px;height:480px"/>
+  }
+}
