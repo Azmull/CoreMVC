@@ -8,7 +8,10 @@
 }
 
 <h1>
-  客戶總數:<cache expires-after="@TimeSpan.FromMinutes(1)">@context.Customers.Count()</cache>人
+  客戶總數:
+  <cache expires-after="@TimeSpan.FromMinutes(1)">
+    @context.Customers.Count()
+  </cache>人
 </h1>
 
 <p>

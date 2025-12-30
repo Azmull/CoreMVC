@@ -5,9 +5,9 @@ namespace CustomerWebSite.ViewModels
 {
   public class ContactViewModel : IValidatableObject
   {
-    [Required(ErrorMessage ="姓名未填寫")]
-    [Display(Name="姓名")]
-    [StringLength(maximumLength:8, MinimumLength =3, ErrorMessage ="最少3字")]
+    [Required(ErrorMessage = "姓名未填寫")]
+    [Display(Name = "姓名")]
+    [StringLength(maximumLength: 8, MinimumLength = 3, ErrorMessage = "最少3字")]
     public string Name { get; set; }
 
     [EmailAddress(ErrorMessage = "email格式錯誤")]
