@@ -13,7 +13,7 @@ namespace CustomerWebSite.ViewModels
     [EmailAddress(ErrorMessage = "email格式錯誤")]
     [Display(Name = "電子郵件")]
     public string? Email { get; set; }
-    [Display(Name = "聯絡地化")]
+    [Display(Name = "聯絡電話")]
     public string? Phone { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
